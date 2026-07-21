@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Road | Premium Casino Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Layer -->
+    <div class="bg-visuals">
+        <div class="blur-blob blob-1"></div>
+        <div class="blur-blob blob-2"></div>
+        <div class="blur-blob blob-3"></div>
+        <div class="particles-container" id="bgParticles"></div>
+    </div>
+
+    <!-- Toast Notification Alerts Container -->
+    <div class="notification-container" id="toastContainer"></div>
+
+    <!-- Dark Neon Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-dasharray="10 4"/>
+                <polygon points="26,42 32,20 38,42" fill="url(#logoGrad)" />
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f0ff" />
+                        <stop offset="100%" stop-color="#ff007f" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <h1>CHICKEN ROAD</h1>
+        </div>
+        <div class="loading-bar-outer">
+            <div class="loading-bar-inner" id="loadingBar"></div>
+        </div>
+        <div class="loading-text" id="loadingText">Connecting to server...</div>
+    </div>
+
+    <!-- Main Game Box Wrapper -->
+    <div class="game-wrapper">
+        
+        <!-- Top Header -->
+        <header class="game-header glass-panel">
+            <div class="logo-section">
+                <!-- Mascot / Chick Logo SVG -->
+                <svg viewBox="0 0 64 64" id="logoSvg">
+                    <circle cx="32" cy="30" r="20" fill="#ffd166" />
+                    <circle cx="25" cy="25" r="3" fill="#000" />
+                    <circle cx="39" cy="25" r="3" fill="#000" />
+                    <polygon points="32,27 28,32 36,32" fill="#f3722c" />
+                    <path d="M 28,10 C 28,6 32,4 32,8 C 32,4 36,6 36,10" fill="#ef4444" />
+                </svg>
+                <h1>CHICKEN ROAD</h1>
+            </div>
+
+            <div class="header-status">
+                <div class="stat-pill">
+                    <span class="stat-pill-label">Balance</span>
+                    <span class="stat-pill-value gold" id="displayBalance">$1,000.00</span>
+                </div>
+                <div class="stat-pill mobile-hidden">
+                    <span class="stat-pill-label">Multiplier</span>
+                    <span class="stat-pill-value cyan" id="displayMultiplier">0.00x</span>
+                </div>
+                <div class="stat-pill mobile-hidden">
+                    <span class="stat-pill-label">Profit</span>
+                    <span class="stat-pill-value gold" id="displayProfit">$0.00</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-header" id="btnSoundToggle" title="Toggle Sound">
+                    <!-- Volume Sound Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="soundIcon">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                </button>
+                <button class="btn-header" id="btnSettingsOpen" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tab for Mobile View -->
+        <div class="nav-tab-container">
+            <button class="nav-tab-btn active" id="tabBtnGame">Game View</button>
+            <button class="nav-tab-btn" id="tabBtnStats">Stats & Ladder</button>
+        </div>
+
+        <div class="main-content">
+            
+            <!-- LEFT PANEL: Controls & Input -->
+            <aside class="panel-left glass-panel" id="panelLeft">
+                
+                <div class="control-group">
+                    <div class="control-label">Bet Amount</div>
+                    <div class="bet-input-container">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" step="0.01" min="0.1" value="10.00" class="bet-input-field" id="betAmountInput">
+                        <button class="bet-btn-sm" id="btnBetHalf">½</button>
+                        <button class="bet-btn-sm" id="btnBetDouble">2×</button>
+                        <button class="bet-btn-sm" id="btnBetMax">Max</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">Difficulty</div>
+                    <div class="risk-selector">
+                        <button class="risk-pill active" data-risk="easy">Easy</button>
+                        <button class="risk-pill" data-risk="medium">Medium</button>
+                        <button class="risk-pill" data-risk="hard">Hard</button>
+                        <button class="risk-pill" data-risk="expert">Hardcore</button>
+                    </div>
+                </div>
+
+                <!-- Danger chance label -->
+                <div class="control-group">
+                    <div class="control-label" style="font-size: 0.75rem; color: var(--text-secondary); text-align: center;">
+                        Chance of being shot down: <span id="displayDangerChance" style="color: var(--accent-magenta); font-weight: 700;">10%</span>
+                    </div>
+                </div>
+
+                <!-- Primary CTAs -->
+                <div class="control-group" style="margin-top: 10px;">
+                    <button class="btn-main btn-bet" id="btnActionBet">Start Bet</button>
+                    <!-- Green GO button matching screenshot style -->
+                    <button class="btn-main" id="btnActionJump" disabled style="display: none; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);">
+                        GO
+                    </button>
+                    <!-- Yellow Cashout button matching screenshot style -->
+                    <button class="btn-main" id="btnActionCashout" disabled style="display: none; margin-top: 10px; background: linear-gradient(135deg, #ffd166 0%, #f4a261 100%); color: #07090e; box-shadow: 0 0 20px rgba(255, 209, 102, 0.4);">
+                        CASH OUT
+                    </button>
+                </div>
+
+                <!-- Auto Play Accordion -->
+                <div class="glass-panel" style="background: rgba(0,0,0,0.15); padding: 16px; border-radius: var(--radius-md);">
+                    <div class="auto-toggle-container">
+                        <span class="control-label" style="margin-bottom: 0;">Auto Play Mode</span>
+                        <label class="switch">
+                            <input type="checkbox" id="autoPlayCheckbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="auto-options" id="autoOptionsContainer">
+                        <div class="auto-grid">
+                            <div class="control-group">
+                                <span class="control-label" style="font-size: 0.7rem;">Auto Steps</span>
+                                <input type="number" min="1" max="10" value="5" class="bet-input-field" style="background: var(--bg-tertiary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 6px; font-size: 0.9rem;" id="autoJumpsInput">
+                            </div>
+                            <div class="control-group">
+                                <span class="control-label" style="font-size: 0.7rem;">Target Cashout</span>
+                                <input type="number" step="0.1" min="1.1" value="2.0" class="bet-input-field" style="background: var(--bg-tertiary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 6px; font-size: 0.9rem;" id="autoCashoutInput">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Panel -->
+                <div class="glass-panel" style="background: rgba(0,0,0,0.15); padding: 16px; border-radius: var(--radius-md); margin-top: auto;">
+                    <div class="control-label" style="border-bottom: 1px solid var(--border-glass); padding-bottom: 6px; margin-bottom: 6px;">Statistics</div>
+                    <div class="stats-table">
+                        <div class="stats-row">
+                            <span class="stats-lbl">Games Played</span>
+                            <span class="stats-val" id="statsGames">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-lbl">Wins</span>
+                            <span class="stats-val green" id="statsWins">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-lbl">Losses</span>
+                            <span class="stats-val red" id="statsLosses">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-lbl">Highest Multiplier</span>
+                            <span class="stats-val" id="statsMaxMult">1.00x</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-lbl">Net Profit</span>
+                            <span class="stats-val green" id="statsProfit">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- CENTER PANEL: Game Viewport Board -->
+            <main class="panel-center" id="panelCenter">
+                
+                <div class="road-viewport">
+                    <!-- Horizontal highway container -->
+                    <div class="road-highway" id="roadHighway">
+                        
+                        <!-- Starting sidewalk -->
+                        <div class="sidewalk start-sidewalk" id="startSidewalk">
+                            <span>START</span>
+                        </div>
+                        
+                        <!-- 10 road lanes containing dynamic grates and hazards inside them -->
+                        <div class="road-lane" data-lane="0">
+                            <div class="grate-tile" data-lane="0">
+                                <span class="grate-mult-text">1.21x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-0"></div>
+                        </div>
+                        <div class="road-lane" data-lane="1">
+                            <div class="grate-tile" data-lane="1">
+                                <span class="grate-mult-text">1.47x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-1"></div>
+                        </div>
+                        <div class="road-lane" data-lane="2">
+                            <div class="grate-tile" data-lane="2">
+                                <span class="grate-mult-text">1.78x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-2"></div>
+                        </div>
+                        <div class="road-lane" data-lane="3">
+                            <div class="grate-tile" data-lane="3">
+                                <span class="grate-mult-text">2.16x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-3"></div>
+                        </div>
+                        <div class="road-lane" data-lane="4">
+                            <div class="grate-tile" data-lane="4">
+                                <span class="grate-mult-text">2.62x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-4"></div>
+                        </div>
+                        <div class="road-lane" data-lane="5">
+                            <div class="grate-tile" data-lane="5">
+                                <span class="grate-mult-text">3.17x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-5"></div>
+                        </div>
+                        <div class="road-lane" data-lane="6">
+                            <div class="grate-tile" data-lane="6">
+                                <span class="grate-mult-text">3.85x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-6"></div>
+                        </div>
+                        <div class="road-lane" data-lane="7">
+                            <div class="grate-tile" data-lane="7">
+                                <span class="grate-mult-text">4.67x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-7"></div>
+                        </div>
+                        <div class="road-lane" data-lane="8">
+                            <div class="grate-tile" data-lane="8">
+                                <span class="grate-mult-text">5.65x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-8"></div>
+                        </div>
+                        <div class="road-lane" data-lane="9">
+                            <div class="grate-tile" data-lane="9">
+                                <span class="grate-mult-text">6.85x</span>
+                            </div>
+                            <div class="lane-divider-dashed"></div>
+                            <div class="lane-hazard" id="hazard-lane-9"></div>
+                        </div>
+                        
+                        <!-- Ending safe sidewalk -->
+                        <div class="sidewalk end-sidewalk" id="endSidewalk">
+                            <span>SAFE</span>
+                        </div>
+
+                        <!-- Cute Vector Chicken Sprite Actor -->
+                        <div class="chicken-actor idle" id="chickenActor">
+                            <svg class="chicken-svg" viewBox="0 0 64 64" width="100%" height="100%">
+                                <defs>
+                                    <radialGradient id="bodyGrad" cx="50%" cy="40%" r="50%">
+                                        <stop offset="0%" stop-color="#fff4b8" />
+                                        <stop offset="80%" stop-color="#ffd166" />
+                                        <stop offset="100%" stop-color="#f4a261" />
+                                    </radialGradient>
+                                </defs>
+                                
+                                <!-- Legs -->
+                                <path d="M 24 46 L 24 55" stroke="#f3722c" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 20 55 L 24 55 M 24 55 L 27 55" stroke="#f3722c" stroke-width="3" stroke-linecap="round"/>
+                                
+                                <path d="M 40 46 L 40 55" stroke="#f3722c" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 36 55 L 40 55 M 40 55 L 43 55" stroke="#f3722c" stroke-width="3" stroke-linecap="round"/>
+                                
+                                <!-- Tail feathers -->
+                                <path d="M 12 30 C 5 26 5 18 14 22 C 8 14 16 10 20 18" fill="#ffd166" />
+                                
+                                <!-- Body (Main) -->
+                                <circle class="chicken-body" cx="32" cy="30" r="19" fill="url(#bodyGrad)" />
+                                
+                                <!-- Red Comb on Head -->
+                                <path d="M 28 12 C 28 6 32 4 32 8 C 32 4 36 6 36 12 Z" fill="#ef4444" />
+                                
+                                <!-- Beak -->
+                                <polygon points="32,27 26,33 38,33" fill="#f3722c" />
+                                
+                                <!-- Cheeks -->
+                                <circle cx="21" cy="32" r="3" fill="#f15bb5" opacity="0.4" />
+                                <circle cx="43" cy="32" r="3" fill="#f15bb5" opacity="0.4" />
+                                
+                                <!-- Big Cute Eyes -->
+                                <circle cx="24" cy="24" r="5" fill="#fff" />
+                                <circle cx="24" cy="24" r="2.5" fill="#07090e" />
+                                <circle cx="25.5" cy="22.5" r="1" fill="#fff" />
+                                
+                                <circle cx="40" cy="24" r="5" fill="#fff" />
+                                <circle cx="40" cy="24" r="2.5" fill="#07090e" />
+                                <circle cx="41.5" cy="22.5" r="1" fill="#fff" />
+                                
+                                <!-- Wings (Left & Right) -->
+                                <path class="chicken-wing" d="M 14 30 C 10 32 8 38 13 40 C 17 41 18 36 15 32" fill="#ffd166" stroke="#e9c46a" stroke-width="1"/>
+                                <path class="chicken-wing" d="M 50 30 C 54 32 56 38 51 40 C 47 41 46 36 49 32" fill="#ffd166" stroke="#e9c46a" stroke-width="1"/>
+                            </svg>
+                            
+                            <!-- Multiplier floating banner directly under chicken (like reference image) -->
+                            <div class="chicken-mult-banner" id="chickenMultBanner" style="display: none;">1.00x</div>
+                            <div class="chicken-shadow"></div>
+                        </div>
+                        
+                        <!-- Explosion effects overlay -->
+                        <div class="fire-blast" id="fireBlastOverlay"></div>
+
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- RIGHT PANEL: Multipliers & History -->
+            <aside class="panel-right glass-panel" id="panelRight">
+                
+                <!-- Live Ladder -->
+                <div class="ladder-header">
+                    <span class="control-label">Multiplier Ladder</span>
+                    <span class="control-label" style="font-size: 0.7rem; color: var(--accent-cyan);" id="ladderRiskName">Easy</span>
+                </div>
+                
+                <div class="ladder-list" id="ladderListContainer">
+                    <!-- Filled dynamically in script -->
+                </div>
+
+                <!-- Run Game History -->
+                <div class="glass-panel" style="background: rgba(0,0,0,0.15); padding: 16px; border-radius: var(--radius-md); margin-top: 10px;">
+                    <span class="control-label">Game History</span>
+                    <div class="history-tags" id="historyContainer">
+                        <!-- History tags injected here -->
+                    </div>
+                </div>
+
+                <!-- Streaks card -->
+                <div class="glass-panel" style="background: rgba(0,0,0,0.15); padding: 16px; border-radius: var(--radius-md); margin-top: 10px;">
+                    <span class="control-label">Streaks</span>
+                    <div class="stats-table">
+                        <div class="stats-row">
+                            <span class="stats-lbl">Current Streak</span>
+                            <span class="stats-val green" id="streakCurrent">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-lbl">Best Win Streak</span>
+                            <span class="stats-val cyan" id="streakBest">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard shortcuts list -->
+                <div class="glass-panel" style="background: rgba(0,0,0,0.15); padding: 16px; border-radius: var(--radius-md); margin-top: auto;">
+                    <span class="control-label">Hotkeys Info</span>
+                    <div class="hotkey-sheet">
+                        <div class="hotkey-row">
+                            <span class="stats-lbl">Jump to active row</span>
+                            <span class="kbd-tag">Space</span>
+                        </div>
+                        <div class="hotkey-row">
+                            <span class="stats-lbl">Cash Out payout</span>
+                            <span class="kbd-tag">Enter</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Win Modal Screen Overlay -->
+    <div class="modal-overlay" id="modalWin">
+        <div class="modal-card glass-panel modal-glow-win">
+            <h2 class="modal-title win">VICTORY DANCE!</h2>
+            <p class="modal-description">You safely crossed the hazard lanes and cashed out.</p>
+            <div class="modal-stat-box">
+                <div>
+                    <div class="modal-stat-label">Multiplier Reached</div>
+                    <div class="modal-stat-value cyan" id="winModalMultiplier">2.73x</div>
+                </div>
+                <div>
+                    <div class="modal-stat-label">Profit Payout</div>
+                    <div class="modal-stat-value gold" id="winModalWinnings">$27.30</div>
+                </div>
+            </div>
+            <button class="btn-main btn-bet" id="btnWinClose" style="width: 100%;">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Lose Modal Screen Overlay -->
+    <div class="modal-overlay" id="modalLose">
+        <div class="modal-card glass-panel modal-glow-lose">
+            <h2 class="modal-title lose">CRASHED!</h2>
+            <p class="modal-description">The chicken was run down by a hazard obstacle vehicle.</p>
+            <div class="modal-stat-box">
+                <div>
+                    <div class="modal-stat-label">Loss Amount</div>
+                    <div class="modal-stat-value red" id="loseModalLoss">$10.00</div>
+                </div>
+                <div>
+                    <div class="modal-stat-label">Lanes Crossed</div>
+                    <div class="modal-stat-value gold" id="loseModalSteps">Lane 4</div>
+                </div>
+            </div>
+            <button class="btn-main btn-jump" id="btnLoseClose" style="width: 100%;">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal Screen Overlay -->
+    <div class="modal-overlay" id="modalSettings">
+        <div class="modal-card glass-panel" style="max-width: 380px;">
+            <h2 class="modal-title" style="font-size: 1.6rem; text-align: left; border-bottom: 1px solid var(--border-glass); padding-bottom: 8px;">Game Settings</h2>
+            
+            <div class="settings-row">
+                <span class="stats-lbl" style="font-size: 0.9rem;">Master Volume</span>
+                <input type="range" min="0" max="1" step="0.05" value="0.5" class="settings-input-vol" id="settingsVolume">
+            </div>
+            
+            <div class="settings-row">
+                <span class="stats-lbl" style="font-size: 0.9rem;">Background Effects</span>
+                <label class="switch">
+                    <input type="checkbox" checked id="settingsParticles">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-row">
+                <span class="stats-lbl" style="font-size: 0.9rem;">Clean Game Stats</span>
+                <button class="bet-btn-sm" id="btnSettingsReset" style="background: var(--danger); color: white; padding: 6px 12px; margin-left: 0;">Reset Stats</button>
+            </div>
+
+            <button class="btn-main btn-bet" id="btnSettingsClose" style="width: 100%; margin-top: 24px; padding: 12px;">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
